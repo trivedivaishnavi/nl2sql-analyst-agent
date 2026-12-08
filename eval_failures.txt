@@ -1,0 +1,47 @@
+Q: What is the total order value per region?
+SQL: SELECT r.r_name AS region,
+       SUM(l.l_extendedprice * (1 - l.l_discount)) AS total_order_value
+FROM   orders o
+JOIN   customer c ON o.o_custkey = c.c_custkey
+JOIN   nation n   ON c.c_nationkey = n.n_nationkey
+JOIN   region r   ON n.n_regionkey = r.r_regionkey
+JOIN   lineitem l ON l.l_orderkey = o.o_orderkey
+GROUP BY r.r_name
+ORDER BY r.r_name;
+ERROR: None
+
+Q: Who are the top 5 customers by total order value?
+SQL: SELECT c.c_custkey,
+       c.c_name,
+       SUM(o.o_totalprice) AS total_order_value
+FROM   customer c
+JOIN   orders o ON c.c_custkey = o.o_custkey
+GROUP BY c.c_custkey, c.c_name
+ORDER BY total_order_value DESC
+LIMIT 5;
+ERROR: None
+
+Q: Which nation has the most suppliers?
+SQL: SELECT n.n_name
+FROM supplier s
+JOIN nation n ON s.s_nationkey = n.n_nationkey
+GROUP BY n.n_name
+ORDER BY COUNT(*) DESC
+LIMIT 1;
+ERROR: None
+
+Q: Which order priority is the most common?
+SQL: SELECT o_orderpriority
+FROM orders
+GROUP BY o_orderpriority
+ORDER BY COUNT(*) DESC
+LIMIT 1;
+ERROR: None
+
+Q: What are the 3 most expensive parts by retail price?
+SQL: SELECT p_partkey, p_name, p_retailprice
+FROM part
+ORDER BY p_retailprice DESC
+LIMIT 3;
+ERROR: None
+

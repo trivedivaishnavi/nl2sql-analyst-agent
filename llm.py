@@ -1,8 +1,27 @@
 import os
-from google import genai
+import time
+from openai import OpenAI, APIStatusError
 
-client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
-MODEL = "gemini-flash-latest"  # AI Studio mein current model ka naam check karo
+client = OpenAI(
+    api_key=os.environ["GROQ_API_KEY"],
+    base_url="https://api.groq.com/openai/v1",
+)
+MODEL = "openai/gpt-oss-120b"
+
+def call_with_retry(prompt: str, tries: int = 4) -> str:
+    for attempt in range(tries):
+        try:
+            resp = client.chat.completions.create(
+                model=MODEL,
+                messages=[{"role": "user", "content": prompt}],
+                temperature=0,
+            )
+            return resp.choices[0].message.content
+        except APIStatusError:
+            if attempt == tries - 1:
+                raise
+            time.sleep(10 * (attempt + 1))
+    raise RuntimeError("retry loop khatam")
 
 def generate_sql(question: str, schema: str, error: str | None = None) -> str:
     prompt = f"""You are an expert in DuckDB SQL.
@@ -16,6 +35,6 @@ Question: {question}
 """
     if error:
         prompt += f"\nYour previous query failed with this error:\n{error}\nFix the query."
-    resp = client.models.generate_content(model=MODEL, contents=prompt)
-    sql = resp.text.strip()
+    text = call_with_retry(prompt)
+    sql = text.strip()
     return sql.replace("```sql", "").replace("```", "").strip()
