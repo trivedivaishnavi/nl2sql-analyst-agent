@@ -46,12 +46,3 @@ GROUP BY c.c_custkey, c.c_name
 HAVING SUM(o.o_totalprice) > 5000000;
 ERROR: None
 
-Q: How many orders were placed in each quarter of 1996?
-SQL: SELECT DATE_TRUNC('quarter', o_orderdate) AS quarter_start,
-       COUNT(*) AS order_count
-FROM   orders
-WHERE  EXTRACT(YEAR FROM o_orderdate) = 1996
-GROUP  BY quarter_start
-ORDER  BY quarter_start;
-ERROR: None
-
