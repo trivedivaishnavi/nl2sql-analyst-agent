@@ -31,6 +31,15 @@ Use ONLY this schema:
 Write one SELECT query that answers the question.
 Return only the SQL. No markdown, no explanation.
 Select only the columns the question asks for. Do not add IDs or extra columns.
+Examples:
+Q: How many nations are in each region?
+SQL: SELECT r.r_name, COUNT(*) AS nations FROM nation n JOIN region r ON n.n_regionkey = r.r_regionkey GROUP BY r.r_name
+
+Q: Which suppliers have an account balance above 9000? Return the supplier name.
+SQL: SELECT s_name FROM supplier WHERE s_acctbal > 9000
+
+Q: How many line items are there for each order status?
+SQL: SELECT o.o_orderstatus, COUNT(*) AS items FROM lineitem l JOIN orders o ON l.l_orderkey = o.o_orderkey GROUP BY o.o_orderstatus
 
 Question: {question}
 """
