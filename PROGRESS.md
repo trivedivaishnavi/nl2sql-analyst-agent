@@ -36,6 +36,8 @@ python eval.py
 
 | Clean 44-question run (Week 1 final) | 44 | 84.1% | 100% |
 
+| Few-shot prompt | 44 | 38/44 (86.4%) | 44/44 (100%) | One run, 3 examples not from gold set |
+
 
 
 Resume ke liye use karo: clean 44-question run.
