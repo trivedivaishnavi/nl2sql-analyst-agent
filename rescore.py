@@ -5,12 +5,13 @@ from eval import same_result
 DB = "tpch.duckdb"
 
 def fmt(v):
+    if isinstance(v, float) and v.is_integer():
+        return str(int(v))
     if isinstance(v, float):
         return f"{v:.2f}"
     return str(v)
 
 def row_match(er, gr):
-    # do rows match hain agar ek ki saari values doosri mein hon
     return all(v in gr for v in er) or all(v in er for v in gr)
 
 def tolerant_match(got, expected):
@@ -38,9 +39,9 @@ records = [json.loads(line) for line in open("eval_progress.jsonl", encoding="ut
 strict_pass = 0
 tolerant_pass = 0
 for r in records:
-    expected = run_sql(DB, gold[r["question"]])
+    expected = run_sql(DB, gold[r["question"]], limit=False)
     try:
-        got = run_sql(DB, r["sql"]) if r["sql"] else None
+        got = run_sql(DB, r["sql"], limit=False) if r["sql"] else None
     except Exception:
         got = None
     s = same_result(got, expected)

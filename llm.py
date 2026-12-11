@@ -30,6 +30,7 @@ Use ONLY this schema:
 
 Write one SELECT query that answers the question.
 Return only the SQL. No markdown, no explanation.
+Select only the columns the question asks for. Do not add IDs or extra columns.
 
 Question: {question}
 """

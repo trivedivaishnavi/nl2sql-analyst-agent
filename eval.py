@@ -9,6 +9,8 @@ DELAY = 15
 PROGRESS = "eval_progress.jsonl"
 
 def fmt(v):
+    if isinstance(v, float) and v.is_integer():
+        return str(int(v))
     if isinstance(v, float):
         return f"{v:.2f}"
     return str(v)
@@ -45,8 +47,8 @@ if __name__ == "__main__":
             print(f"{i:2d} (saved) {'PASS' if done[item['question']]['ok'] else 'FAIL'} - {item['question']}")
             continue
         try:
-            expected = run_sql(DB, item["sql"])
-            result = answer(DB, item["question"], schema)
+            expected = run_sql(DB, item["sql"], limit=False)    
+            result = answer(DB, item["question"], schema, limit=False)  
             ok = same_result(result["df"], expected)
         except Exception as e:
             result = {"sql": "", "df": None, "error": str(e)}

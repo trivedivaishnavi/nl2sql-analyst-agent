@@ -6,7 +6,7 @@
   {"question": "How many nations are there?", "sql": "SELECT COUNT(*) AS n FROM nation"},
   {"question": "List all region names.", "sql": "SELECT r_name FROM region"},
   {"question": "How many customers are in each region?", "sql": "SELECT r.r_name, COUNT(*) AS customers FROM customer c JOIN nation n ON c.c_nationkey = n.n_nationkey JOIN region r ON n.n_regionkey = r.r_regionkey GROUP BY r.r_name"},
-  {"question": "What is the total order value per region?", "sql": "SELECT r.r_name, SUM(o.o_totalprice) AS revenue FROM orders o JOIN customer c ON o.o_custkey = c.c_custkey JOIN nation n ON c.c_nationkey = n.n_nationkey JOIN region r ON n.n_regionkey = r.r_regionkey GROUP BY r.r_name"},
+  {"question": "What is the total order total price per region, using orders.o_totalprice?", "sql": "SELECT r.r_name, SUM(o.o_totalprice) AS revenue FROM orders o JOIN customer c ON o.o_custkey = c.c_custkey JOIN nation n ON c.c_nationkey = n.n_nationkey JOIN region r ON n.n_regionkey = r.r_regionkey GROUP BY r.r_name"},
   {"question": "Which region has the highest total order value?", "sql": "SELECT r.r_name, SUM(o.o_totalprice) AS revenue FROM orders o JOIN customer c ON o.o_custkey = c.c_custkey JOIN nation n ON c.c_nationkey = n.n_nationkey JOIN region r ON n.n_regionkey = r.r_regionkey GROUP BY r.r_name ORDER BY revenue DESC LIMIT 1"},
   {"question": "How many orders were placed in 1995?", "sql": "SELECT COUNT(*) AS n FROM orders WHERE o_orderdate >= '1995-01-01' AND o_orderdate < '1996-01-01'"},
   {"question": "What is the average order total price?", "sql": "SELECT AVG(o_totalprice) AS avg_price FROM orders"},
@@ -27,5 +27,7 @@
   {"question": "How many orders were placed in each year?", "sql": "SELECT EXTRACT(year FROM o_orderdate) AS year, COUNT(*) AS n FROM orders GROUP BY 1"},
   {"question": "Which order priority is the most common?", "sql": "SELECT o_orderpriority, COUNT(*) AS n FROM orders GROUP BY o_orderpriority ORDER BY n DESC LIMIT 1"},
   {"question": "How many distinct ship modes are used?", "sql": "SELECT COUNT(DISTINCT l_shipmode) AS n FROM lineitem"},
-  {"question": "What are the 3 most expensive parts by retail price?", "sql": "SELECT p_name, p_retailprice FROM part ORDER BY p_retailprice DESC LIMIT 3"}
+  {"question": "What are the 3 most expensive parts by retail price?", "sql": "SELECT p_name, p_retailprice FROM part ORDER BY p_retailprice DESC LIMIT 3"},   {"question": "Which brands have an average retail price above 1500?", "sql": "SELECT p_brand, ROUND(AVG(p_retailprice), 2) AS avg_price FROM part GROUP BY p_brand HAVING AVG(p_retailprice) > 1500"},
+  {"question": "Which customers have a total order value above 1,000,000?", "sql": "SELECT c_name FROM customer WHERE c_custkey IN (SELECT o_custkey FROM orders GROUP BY o_custkey HAVING SUM(o_totalprice) > 1000000)"},
+  {"question": "How many orders were placed in each quarter of 1996?", "sql": "SELECT EXTRACT(quarter FROM o_orderdate) AS quarter, COUNT(*) AS n FROM orders WHERE o_orderdate >= '1996-01-01' AND o_orderdate < '1997-01-01' GROUP BY 1"}
 ]
