@@ -38,6 +38,8 @@ python eval.py
 
 | Few-shot prompt | 44 | 38/44 (86.4%) | 44/44 (100%) | One run, 3 examples not from gold set |
 
+| Retry off (max\_tries=1), few-shot prompt | 44 | 38/44 (86.4%) | 43/44 (97.7%) | Retry adds 1 tolerant pass; failures are shape, not execution errors |
+
 
 
 Resume ke liye use karo: clean 44-question run.

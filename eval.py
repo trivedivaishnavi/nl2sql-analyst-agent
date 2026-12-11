@@ -3,6 +3,8 @@ import os
 import time
 from runner import answer, run_sql
 from schema import get_schema
+import os
+MAX_TRIES = int(os.environ.get("MAX_TRIES", "2"))
 
 DB = "tpch.duckdb"
 DELAY = 15
@@ -48,7 +50,7 @@ if __name__ == "__main__":
             continue
         try:
             expected = run_sql(DB, item["sql"], limit=False)    
-            result = answer(DB, item["question"], schema, limit=False)  
+            result = answer(DB, item["question"], schema, max_tries=MAX_TRIES,               limit=False)
             ok = same_result(result["df"], expected)
         except Exception as e:
             result = {"sql": "", "df": None, "error": str(e)}
