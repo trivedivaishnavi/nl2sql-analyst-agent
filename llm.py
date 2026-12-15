@@ -2,8 +2,14 @@ import os
 import time
 from openai import OpenAI, APIStatusError
 
+api_key = os.environ.get("GROQ_API_KEY")
+if not api_key:
+    raise RuntimeError(
+        "GROQ_API_KEY is not set. Run: set GROQ_API_KEY=your_key in this window."
+    )
+
 client = OpenAI(
-    api_key=os.environ["GROQ_API_KEY"],
+    api_key=api_key,
     base_url="https://api.groq.com/openai/v1",
 )
 MODEL = "openai/gpt-oss-120b"
@@ -29,8 +35,9 @@ Use ONLY this schema:
 {schema}
 
 Write one SELECT query that answers the question.
-Return only the SQL. No markdown, no explanation.
 Select only the columns the question asks for. Do not add IDs or extra columns.
+Return only the SQL. No markdown, no explanation.
+
 Examples:
 Q: How many nations are in each region?
 SQL: SELECT r.r_name, COUNT(*) AS nations FROM nation n JOIN region r ON n.n_regionkey = r.r_regionkey GROUP BY r.r_name
