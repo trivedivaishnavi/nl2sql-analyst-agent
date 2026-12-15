@@ -3,12 +3,11 @@ import os
 import time
 from runner import answer, run_sql
 from schema import get_schema
-import os
-MAX_TRIES = int(os.environ.get("MAX_TRIES", "2"))
 
 DB = "tpch.duckdb"
 DELAY = 15
 PROGRESS = "eval_progress.jsonl"
+MAX_TRIES = int(os.environ.get("MAX_TRIES", "2"))
 
 def fmt(v):
     if isinstance(v, float) and v.is_integer():
@@ -23,11 +22,18 @@ def normalize(df):
     df = df.map(fmt)
     return df.sort_values(by=list(df.columns)).reset_index(drop=True)
 
-def same_result(a, b) -> bool:
+def normalize_keep_order(df):
+    df = df.copy()
+    df.columns = range(len(df.columns))
+    return df.map(fmt).reset_index(drop=True)
+
+def same_result(a, b, ordered: bool = False) -> bool:
     if a is None or b is None:
         return False
     if a.shape != b.shape:
         return False
+    if ordered:
+        return normalize_keep_order(a).equals(normalize_keep_order(b))
     return normalize(a).equals(normalize(b))
 
 def load_progress():
@@ -49,9 +55,10 @@ if __name__ == "__main__":
             print(f"{i:2d} (saved) {'PASS' if done[item['question']]['ok'] else 'FAIL'} - {item['question']}")
             continue
         try:
-            expected = run_sql(DB, item["sql"], limit=False)    
-            result = answer(DB, item["question"], schema, max_tries=MAX_TRIES,               limit=False)
-            ok = same_result(result["df"], expected)
+            expected = run_sql(DB, item["sql"], limit=False)
+            result = answer(DB, item["question"], schema, max_tries=MAX_TRIES, limit=False)
+            ordered = "LIMIT" in item["sql"].upper()
+            ok = same_result(result["df"], expected, ordered=ordered)
         except Exception as e:
             result = {"sql": "", "df": None, "error": str(e)}
             ok = False

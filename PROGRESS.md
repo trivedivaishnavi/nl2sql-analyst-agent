@@ -28,7 +28,11 @@ python -c "import llm; print('OK')"
 
 \- Week 2 Day 4: Clear error when API key is missing. Done.
 
-\- Next: Week 2 Day 5, order-sensitive comparison when gold SQL has ORDER BY.
+\- Week 2 Day 5: Order-sensitive comparison. Rule changed from "ORDER BY" to "LIMIT"
+
+&#x20; because ORDER BY is often for display only. Order only matters for ranking questions.
+
+&#x20; Result: 38/44 strict (86.4%), 43/44 tolerant (97.7%).
 
 
 
