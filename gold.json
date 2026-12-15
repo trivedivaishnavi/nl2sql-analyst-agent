@@ -7,7 +7,7 @@
   {"question": "List all region names.", "sql": "SELECT r_name FROM region"},
   {"question": "How many customers are in each region?", "sql": "SELECT r.r_name, COUNT(*) AS customers FROM customer c JOIN nation n ON c.c_nationkey = n.n_nationkey JOIN region r ON n.n_regionkey = r.r_regionkey GROUP BY r.r_name"},
   {"question": "What is the total order total price per region, using orders.o_totalprice?", "sql": "SELECT r.r_name, SUM(o.o_totalprice) AS revenue FROM orders o JOIN customer c ON o.o_custkey = c.c_custkey JOIN nation n ON c.c_nationkey = n.n_nationkey JOIN region r ON n.n_regionkey = r.r_regionkey GROUP BY r.r_name"},
-  {"question": "Which region has the highest total order value?", "sql": "SELECT r.r_name, SUM(o.o_totalprice) AS revenue FROM orders o JOIN customer c ON o.o_custkey = c.c_custkey JOIN nation n ON c.c_nationkey = n.n_nationkey JOIN region r ON n.n_regionkey = r.r_regionkey GROUP BY r.r_name ORDER BY revenue DESC LIMIT 1"},
+  {"question": "Which region has the highest total order value, using orders.o_totalprice? Return the region name and total.", "sql": "SELECT r.r_name, SUM(o.o_totalprice) AS revenue FROM orders o JOIN customer c ON o.o_custkey = c.c_custkey JOIN nation n ON c.c_nationkey = n.n_nationkey JOIN region r ON n.n_regionkey = r.r_regionkey GROUP BY r.r_name ORDER BY revenue DESC LIMIT 1"},
   {"question": "How many orders were placed in 1995?", "sql": "SELECT COUNT(*) AS n FROM orders WHERE o_orderdate >= '1995-01-01' AND o_orderdate < '1996-01-01'"},
   {"question": "What is the average order total price?", "sql": "SELECT AVG(o_totalprice) AS avg_price FROM orders"},
   {"question": "What is the total quantity of all line items?", "sql": "SELECT SUM(l_quantity) AS total_qty FROM lineitem"},
