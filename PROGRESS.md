@@ -2,7 +2,7 @@
 
 
 
-\## Resume (every session)
+\## Start a session
 
 cd C:\\Users\\Vaishnavi\\nl2sql-analyst-agent
 
@@ -10,59 +10,51 @@ venv\\Scripts\\activate.bat
 
 set GROQ\_API\_KEY=gsk\_poqNNo6GcYljbomv3dTcWGdyb3FYvd4zxSNa625dGkCZ0KtTzCIF
 
-
-
-python eval.py
+python -c "import llm; print('OK')"
 
 
 
 \## Status
 
-\- Step 1 to 6: Done, committed
+\- Steps 1 to 6: Done, committed
 
-\- Week 1: Complete
+\- Week 1: Complete. Pushed to GitHub.
+
+\- Week 2 Day 1: Few-shot examples. Done. 38/44 strict (86.4%), 44/44 tolerant.
+
+\- Week 2 Day 2: sqlglot AST validation. Done. 10 tests passing.
+
+\- Week 2 Day 3: Retry on vs off. Done. Off gives 38/44 strict, 43/44 tolerant.
+
+\- Week 2 Day 4: Clear error when API key is missing. Done.
+
+\- Next: Week 2 Day 5, order-sensitive comparison when gold SQL has ORDER BY.
 
 
 
 \## Eval numbers
 
-| Run | Questions | Strict | Tolerant |
+| Run | Questions | Strict | Tolerant | Notes |
 
-|---|---|---|---|
+|---|---|---|---|---|
 
-| Groq baseline | 29 | 82.8% | 96.6% |
+| Clean run, no few-shot | 44 | 37/44 (84.1%) | 44/44 (100%) | Week 1 final |
 
-| Float fix | 32 | 81.2% | 100% |
+| Few-shot prompt | 44 | 38/44 (86.4%) | 44/44 (100%) | Week 2 Day 1 |
 
-| Clean 44-question run (Week 1 final) | 44 | 84.1% | 100% |
-
-| Few-shot prompt | 44 | 38/44 (86.4%) | 44/44 (100%) | One run, 3 examples not from gold set |
-
-| Retry off (max\_tries=1), few-shot prompt | 44 | 38/44 (86.4%) | 43/44 (97.7%) | Retry adds 1 tolerant pass; failures are shape, not execution errors |
+| Few-shot, retry off | 44 | 38/44 (86.4%) | 43/44 (97.7%) | Week 2 Day 3 |
 
 
 
-Resume ke liye use karo: clean 44-question run.
+Use for resume: the few-shot run (86.4% strict, 100% tolerant), with the note that it is one run.
 
 
 
 \## Known issues
 
-\- Strict misses are mostly column shape (extra helper columns). Values are correct.
+\- Strict misses are mostly extra or missing columns. Values are correct.
 
 \- Groq key was shared in chat earlier. Revoked and replaced.
-
-
-
-\## Next (Week 2)
-
-1\. Few-shot examples in prompt, re-run eval.
-
-2\. AST-based SQL validation with sqlglot, expand tests to 12.
-
-3\. Measure retry impact (max\_tries 1 vs 2).
-
-4\. Logging, clear error for missing API key.
 
 
 
@@ -70,9 +62,11 @@ Resume ke liye use karo: clean 44-question run.
 
 \- A: Groq setup, resumable eval.
 
-\- B: Row-limit bug fix, column-selection prompt, frozen 26/32 run.
+\- B: Row-limit fix, column-selection rule, float fix.
 
 \- C: 12 harder questions, clean 44-question run.
 
 \- D: Week 1 complete, pushed to GitHub.
+
+\- E: Week 2 Days 1 to 4 done.
 
