@@ -48,6 +48,8 @@ python -c "import llm; print('OK')"
 
 | Few-shot, retry off | 44 | 38/44 (86.4%) | 43/44 (97.7%) | Week 2 Day 3 |
 
+| Clean run, final gold (LIMIT ordering rule) | 44 | 40/44 (90.9%) | 44/44 (100%) | Current best. Pilot set, one run. |
+
 
 
 Use for resume: the few-shot run (86.4% strict, 100% tolerant), with the note that it is one run.
