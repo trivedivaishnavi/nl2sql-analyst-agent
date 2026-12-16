@@ -2,22 +2,24 @@ import os
 import time
 from openai import OpenAI, APIStatusError
 
-api_key = os.environ.get("GROQ_API_KEY")
-if not api_key:
-    raise RuntimeError(
-        "GROQ_API_KEY is not set. Run: set GROQ_API_KEY=your_key in this window."
-    )
+_client = None
 
-client = OpenAI(
-    api_key=api_key,
-    base_url="https://api.groq.com/openai/v1",
-)
+def get_client() -> OpenAI:
+    global _client
+    if _client is None:
+        api_key = os.environ.get("GROQ_API_KEY")
+        if not api_key:
+            raise RuntimeError(
+                "GROQ_API_KEY is not set. Run: set GROQ_API_KEY=your_key in this window."
+            )
+        _client = OpenAI(api_key=api_key, base_url="https://api.groq.com/openai/v1")
+    return _client
 MODEL = "openai/gpt-oss-120b"
 
 def call_with_retry(prompt: str, tries: int = 4) -> str:
     for attempt in range(tries):
         try:
-            resp = client.chat.completions.create(
+            resp = get_client().chat.completions.create(
                 model=MODEL,
                 messages=[{"role": "user", "content": prompt}],
                 temperature=0,
