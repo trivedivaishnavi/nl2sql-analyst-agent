@@ -13,6 +13,10 @@ def test_schema_has_tables():
     assert r.status_code == 200
     assert "customer" in r.json()["schema"]
 
+import os
+import pytest
+
+@pytest.mark.skipif(not os.environ.get("GROQ_API_KEY"), reason="needs GROQ_API_KEY")
 def test_ask_returns_sql_and_rows():
     r = client.post("/ask", json={"question": "How many customers are there?"})
     assert r.status_code == 200
