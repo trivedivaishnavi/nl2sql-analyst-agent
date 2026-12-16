@@ -1,0 +1,11 @@
+duckdb
+pandas
+openai
+pytest
+httpx
+sqlglot
+fastapi
+uvicorn
+pydantic
+streamlit
+requests
