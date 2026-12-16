@@ -4,6 +4,7 @@ import streamlit as st
 API_URL = "http://127.0.0.1:8000/ask"
 
 st.set_page_config(page_title="NL2SQL Analyst Agent", page_icon="🧮")
+from history import recent_queries
 st.title("NL2SQL Analyst Agent")
 st.caption("Ask questions about the TPC-H database in plain English.")
 
@@ -44,3 +45,7 @@ if st.button("Ask") and question.strip():
     else:
         st.subheader("Result")
         st.dataframe(data["rows"])
+with st.sidebar:
+    st.header("Recent queries")
+    for q, sql, ok, ms in recent_queries(10):
+        st.write(("OK" if ok else "ERR") + f" ({ms} ms): {q}")
