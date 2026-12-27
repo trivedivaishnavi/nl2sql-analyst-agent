@@ -1,10 +1,23 @@
-import requests
+import os
+import subprocess
+import time
+
 import streamlit as st
 
-API_URL = "http://127.0.0.1:8000/ask"
+from history import init_db, log_query, recent_queries
+from runner import answer
+from schema import get_schema
+
+DB = "tpch.duckdb"
+
+# The database file is not in the repo, so build it on first start.
+if not os.path.exists(DB):
+    subprocess.run(["python", "make_db.py"], check=True)
+
+init_db()
+SCHEMA = get_schema(DB)
 
 st.set_page_config(page_title="NL2SQL Analyst Agent", page_icon="🧮")
-from history import recent_queries
 st.title("NL2SQL Analyst Agent")
 st.caption("Ask questions about the TPC-H database in plain English.")
 
@@ -29,22 +42,20 @@ question = st.text_input(
 
 if st.button("Ask") and question.strip():
     with st.spinner("Generating SQL..."):
-        try:
-            resp = requests.post(API_URL, json={"question": question}, timeout=120)
-            resp.raise_for_status()
-            data = resp.json()
-        except requests.RequestException as e:
-            st.error(f"Could not reach the API. Make sure the FastAPI server is running. ({e})")
-            st.stop()
+        start = time.time()
+        result = answer(DB, question, SCHEMA)
+        latency_ms = int((time.time() - start) * 1000)
+        log_query(question, result["sql"], result["error"] is None, result["error"], latency_ms)
 
     st.subheader("Generated SQL")
-    st.code(data["sql"], language="sql")
+    st.code(result["sql"], language="sql")
 
-    if data["error"]:
-        st.error(data["error"])
+    if result["error"]:
+        st.error(result["error"])
     else:
         st.subheader("Result")
-        st.dataframe(data["rows"])
+        st.dataframe(result["df"])
+
 with st.sidebar:
     st.header("Recent queries")
     for q, sql, ok, ms in recent_queries(10):
