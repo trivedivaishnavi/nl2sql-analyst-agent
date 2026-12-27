@@ -11,9 +11,13 @@ from schema import get_schema
 DB = "tpch.duckdb"
 
 # The database file is not in the repo, so build it on first start.
-if not os.path.exists(DB):
-    subprocess.run(["python", "make_db.py"], check=True)
+import duckdb
 
+if not os.path.exists(DB):
+    con = duckdb.connect(DB)
+    con.execute("INSTALL tpch; LOAD tpch;")
+    con.execute("CALL dbgen(sf = 0.1);")
+    con.close()
 init_db()
 SCHEMA = get_schema(DB)
 
